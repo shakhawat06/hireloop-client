@@ -15,12 +15,10 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
+import { authClient, signOut } from "@/lib/auth-client"
+import { redirect } from "next/navigation"
 
-const navLinks = [
-  { href: "/jobs", label: "Browse Jobs" },
-  { href: "/company", label: "Company" },
-  { href: "/pricing", label: "Pricing" },
-]
+
 
 const authLinkClassName =
   "text-sm font-medium text-indigo-500 transition-colors hover:text-indigo-400 dark:text-indigo-400 dark:hover:text-indigo-300"
@@ -32,6 +30,20 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
 
   const close = () => setOpen(false)
+
+  const { data: session } = authClient.useSession()
+
+  const handleSignOut = () => {
+    signOut()
+    redirect('/sign-in')
+  }
+
+  const navLinks = [
+  { href: "/jobs", label: "Browse Jobs" },
+  { href: "/company", label: "Company" },
+  { href: "/pricing", label: "Pricing" },
+  { href: `/dashboard/${session?.user.role}`, label: "Dashboard" },
+]
 
   return (
     <header className="sticky top-0 z-50 bg-background px-4 pt-4">
@@ -54,16 +66,25 @@ export function Navbar() {
 
             <span aria-hidden="true" className="h-6 w-px bg-foreground/20" />
 
-            <Link href="/sign-in" className={authLinkClassName}>
-              Sign In
-            </Link>
+            {session?.user ? (
+              <>
+                {session?.user.name} -{" "}
+                <Button onClick={handleSignOut} variant="destructive">Logout</Button>
+              </>
+            ) : (
+              <>
+                <Link href="/sign-in" className={authLinkClassName}>
+                  Sign In
+                </Link>
 
-            <Button
-              render={<Link href="/sign-up" />}
-              className={cn("h-10 px-5", ctaClassName)}
-            >
-              Get Started
-            </Button>
+                <Button
+                  render={<Link href="/sign-up" />}
+                  className={cn("h-10 px-5", ctaClassName)}
+                >
+                  Get Started
+                </Button>
+              </>
+            )}
           </nav>
 
           <Sheet open={open} onOpenChange={setOpen}>
@@ -100,28 +121,34 @@ export function Navbar() {
 
                 <div aria-hidden="true" className="mx-3 my-2 h-px bg-border" />
 
-                <Link
-                  href="/sign-in"
-                  onClick={close}
-                  className={cn(
-                    "rounded-lg px-3 py-2.5 transition-colors hover:bg-muted",
-                    authLinkClassName
-                  )}
-                >
-                  Sign In
-                </Link>
+                {session?.user ? (
+                  <>{session?.user.name} <Button variant="destructive">Logout</Button></>
+                ) : (
+                  <>
+                    <Link
+                      href="/sign-in"
+                      onClick={close}
+                      className={cn(
+                        "rounded-lg px-3 py-2.5 transition-colors hover:bg-muted",
+                        authLinkClassName
+                      )}
+                    >
+                      Sign In
+                    </Link>
 
-                <Link
-                  href="/sign-up"
-                  onClick={close}
-                  className={cn(
-                    buttonVariants({ size: "lg" }),
-                    "mt-2 w-full",
-                    ctaClassName
-                  )}
-                >
-                  Get Started
-                </Link>
+                    <Link
+                      href="/sign-up"
+                      onClick={close}
+                      className={cn(
+                        buttonVariants({ size: "lg" }),
+                        "mt-2 w-full",
+                        ctaClassName
+                      )}
+                    >
+                      Get Started
+                    </Link>
+                  </>
+                )}
               </nav>
             </SheetContent>
           </Sheet>

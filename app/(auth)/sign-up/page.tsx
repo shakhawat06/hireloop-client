@@ -20,6 +20,8 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { signUp } from "@/lib/auth-client"
+import { strict } from "assert"
+import { string } from "better-auth"
 
 const roles = [
   {
@@ -62,11 +64,12 @@ export default function SignuUPage() {
 
     try {
       setLoading(true)
-      const { data, error } = await signUp.email({
+      const { data } = await signUp.email({
         name: userData.name,
         email: userData.email,
         password: userData.password,
-        callbackURL: "/dashboard", // A
+        role: userData.role,
+        callbackURL: "/",
       })
       console.log("Signup data:", data)
     } catch (error) {
@@ -292,7 +295,7 @@ export default function SignuUPage() {
           <div className="mt-7 text-center text-sm text-gray-400">
             Already have an account?{" "}
             <Link
-              href="/signin"
+              href="/sign-in"
               className="font-medium text-[#9187ff] transition hover:text-white"
             >
               Sign in
