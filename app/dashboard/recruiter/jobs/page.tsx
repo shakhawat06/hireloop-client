@@ -1,7 +1,3 @@
-
-"use client";
-
-import { useState } from "react";
 import {
   Plus,
   Code2,
@@ -15,8 +11,7 @@ import {
   CloudCog,
   Megaphone,
   BadgeCheck,
-  BriefcaseBusiness,
-} from "lucide-react";
+} from "lucide-react"
 
 import {
   Table,
@@ -25,131 +20,55 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
+} from "@/components/ui/table"
 
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu"
+import { getJobs } from "@/lib/api/jobs"
+import { DeleteJobDialog } from "@/app/components/DeleteJobDialog"
 
 interface Job {
-  id: number;
-  title: string;
-  department: string;
-  company: string;
-  location: string;
-  remote?: boolean;
-  type: string;
-  salary: string;
-  applicants: number;
-  status: "Active" | "Expired";
-  deadline: string;
-  posted: string;
-  icon: React.ElementType;
-  color: string;
+  id: number
+  title: string
+  department: string
+  company: string
+  location: string
+  remote?: boolean
+  type: string
+  salary: string
+  applicants: number
+  status: "Active" | "Expired"
+  deadline: string
+  posted: string
+  icon: React.ElementType
+  color: string
 }
 
-const initialJobs: Job[] = [
-  {
-    id: 1,
-    title: "Frontend Developer",
-    department: "Engineering",
-    company: "HirePulse Network",
-    location: "New York, USA",
-    remote: true,
-    type: "Full-time",
-    salary: "€25 – €40 / hr",
-    applicants: 34,
-    status: "Active",
-    deadline: "May 30, 2025",
-    posted: "Posted 4d ago",
-    icon: Code2,
-    color: "text-blue-500 bg-blue-500/10",
-  },
-  {
-    id: 2,
-    title: "Senior Product Designer",
-    department: "Design",
-    company: "HirePulse Labs",
-    location: "London, UK (Hybrid)",
-    type: "Full-time",
-    salary: "€90k – €115k / yr",
-    applicants: 19,
-    status: "Active",
-    deadline: "Jun 14, 2025",
-    posted: "Posted 1w ago",
-    icon: Palette,
-    color: "text-orange-500 bg-orange-500/10",
-  },
-  {
-    id: 3,
-    title: "DevOps Specialist",
-    department: "Infrastructure",
-    company: "HirePulse Platform",
-    location: "Berlin, Germany",
-    type: "Full-time",
-    salary: "€95k – €120k / yr",
-    applicants: 12,
-    status: "Active",
-    deadline: "Jun 30, 2025",
-    posted: "Posted 2w ago",
-    icon: CloudCog,
-    color: "text-cyan-500 bg-cyan-500/10",
-  },
-  {
-    id: 4,
-    title: "Product Marketing Lead",
-    department: "Marketing",
-    company: "HirePulse Network",
-    location: "Remote (EU/US)",
-    remote: true,
-    type: "Full-time",
-    salary: "€80k – €105k / yr",
-    applicants: 27,
-    status: "Active",
-    deadline: "Jul 15, 2025",
-    posted: "Posted 5d ago",
-    icon: Megaphone,
-    color: "text-purple-400 bg-purple-500/10",
-  },
-  {
-    id: 5,
-    title: "QA Automation Engineer",
-    department: "Quality",
-    company: "HirePulse Platform",
-    location: "Dublin, Ireland (Hybrid)",
-    type: "Part-time",
-    salary: "€35 – €50 / hr",
-    applicants: 8,
-    status: "Expired",
-    deadline: "May 01, 2025",
-    posted: "Closed",
-    icon: BadgeCheck,
-    color: "text-indigo-400 bg-indigo-500/10",
-  },
-];
 
-export default function Jobs() {
-  const [jobs, setJobs] = useState(initialJobs);
+export default async function Jobs() {
+  
+  const jobs = await getJobs()
+  
 
   const handleDelete = (id: number) => {
-    setJobs((prev) => prev.filter((job) => job.id !== id));
-  };
+    // setJobs((prev) => prev.filter((job) => job.id !== id))
+  }
 
   const handleUpdate = (job: Job) => {
     // Open your edit job dialog here
-    console.log("Update job:", job);
-  };
+    console.log("Update job:", job)
+  }
 
-  const handleCreate = () => {
-    // Navigate to your create job page
-    window.location.href = "/dashboard/jobs/create";
-  };
+  // const handleCreate = () => {
+  //   window.location.href = "/dashboard/jobs/create"
+  // }
 
   return (
     <div className="min-h-screen bg-[#121212] p-4 text-white md:p-6">
@@ -159,9 +78,7 @@ export default function Jobs() {
           <div className="mb-2 flex items-center gap-2 text-xs text-zinc-400">
             <span>Manage Jobs</span>
             <span>&gt;</span>
-            <span className="text-indigo-300">
-              Job Listings & Postings
-            </span>
+            <span className="text-indigo-300">Job Listings & Postings</span>
           </div>
 
           <h1 className="text-2xl font-semibold tracking-tight md:text-[28px]">
@@ -175,7 +92,6 @@ export default function Jobs() {
         </div>
 
         <Button
-          onClick={handleCreate}
           className="bg-indigo-600 text-white hover:bg-indigo-700"
         >
           <Plus className="mr-1 size-4" />
@@ -189,35 +105,35 @@ export default function Jobs() {
           <Table className="min-w-1150px">
             <TableHeader>
               <TableRow className="border-b border-[#292929] bg-[#101010] hover:bg-[#101010]">
-                <TableHead className="h-11 pl-5 text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+                <TableHead className="h-11 pl-5 text-[11px] font-medium tracking-wide text-zinc-400 uppercase">
                   Job Title & Dept
                 </TableHead>
 
-                <TableHead className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+                <TableHead className="text-[11px] font-medium tracking-wide text-zinc-400 uppercase">
                   Company & Location
                 </TableHead>
 
-                <TableHead className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+                <TableHead className="text-[11px] font-medium tracking-wide text-zinc-400 uppercase">
                   Type
                 </TableHead>
 
-                <TableHead className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+                <TableHead className="text-[11px] font-medium tracking-wide text-zinc-400 uppercase">
                   Compensation
                 </TableHead>
 
-                <TableHead className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+                <TableHead className="text-[11px] font-medium tracking-wide text-zinc-400 uppercase">
                   Applicants
                 </TableHead>
 
-                <TableHead className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+                <TableHead className="text-[11px] font-medium tracking-wide text-zinc-400 uppercase">
                   Status
                 </TableHead>
 
-                <TableHead className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+                <TableHead className="text-[11px] font-medium tracking-wide text-zinc-400 uppercase">
                   Deadline
                 </TableHead>
 
-                <TableHead className="pr-5 text-right text-[11px] font-medium uppercase tracking-wide text-zinc-400">
+                <TableHead className="pr-5 text-right text-[11px] font-medium tracking-wide text-zinc-400 uppercase">
                   Actions
                 </TableHead>
               </TableRow>
@@ -225,11 +141,12 @@ export default function Jobs() {
 
             <TableBody>
               {jobs.map((job) => {
-                const Icon = job.icon;
+                // const Icon = job.icon
+                // const Icon = job
 
                 return (
                   <TableRow
-                    key={job.id}
+                    key={job._id}
                     className="border-b border-[#292929] transition-colors hover:bg-[#1c1c1c]"
                   >
                     {/* Job title */}
@@ -238,15 +155,18 @@ export default function Jobs() {
                         <div
                           className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${job.color}`}
                         >
-                          <Icon className="size-5" />
+                          {/* <Icon className="size-5" /> */}
+                          {job.title.charAt(0)}
                         </div>
 
                         <div>
-                          <p className="whitespace-nowrap text-[13px] font-medium text-zinc-100">
+                          <p className="text-[13px] font-medium whitespace-nowrap text-zinc-100">
                             {job.title}
                           </p>
 
-                          <p className={`mt-1 text-[11px] ${job.color.split(" ")[0]}`}>
+                          <p
+                            className={`mt-1 text-[11px] ${job.color.split(" ")[0]}`}
+                          >
                             {job.department}
                           </p>
                         </div>
@@ -256,7 +176,7 @@ export default function Jobs() {
                     {/* Company and location */}
                     <TableCell>
                       <div className="space-y-1">
-                        <p className="whitespace-nowrap text-xs font-medium text-zinc-200">
+                        <p className="text-xs font-medium whitespace-nowrap text-zinc-200">
                           {job.company}
                         </p>
 
@@ -280,7 +200,7 @@ export default function Jobs() {
                     <TableCell>
                       <Badge
                         variant="secondary"
-                        className="whitespace-nowrap rounded-full border-0 bg-[#242424] px-3 py-1 text-[10px] font-normal text-zinc-300"
+                        className="rounded-full border-0 bg-[#242424] px-3 py-1 text-[10px] font-normal whitespace-nowrap text-zinc-300"
                       >
                         {job.type}
                       </Badge>
@@ -288,14 +208,14 @@ export default function Jobs() {
 
                     {/* Compensation */}
                     <TableCell>
-                      <span className="whitespace-nowrap text-xs text-zinc-200">
+                      <span className="text-xs whitespace-nowrap text-zinc-200">
                         {job.salary}
                       </span>
                     </TableCell>
 
                     {/* Applicants */}
                     <TableCell>
-                      <button className="flex items-center gap-1.5 whitespace-nowrap text-xs text-indigo-300 transition-colors hover:text-indigo-200">
+                      <button className="flex items-center gap-1.5 text-xs whitespace-nowrap text-indigo-300 transition-colors hover:text-indigo-200">
                         <Users className="size-4" />
                         {job.applicants} Candidates
                       </button>
@@ -324,9 +244,7 @@ export default function Jobs() {
                     {/* Deadline */}
                     <TableCell>
                       <div className="whitespace-nowrap">
-                        <p className="text-xs text-zinc-200">
-                          {job.deadline}
-                        </p>
+                        <p className="text-xs text-zinc-200">{job.deadline}</p>
 
                         <p className="mt-1 text-[10px] text-zinc-500">
                           {job.posted}
@@ -340,7 +258,6 @@ export default function Jobs() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => handleUpdate(job)}
                           className="h-7 gap-1.5 rounded-md bg-indigo-500/20 px-2.5 text-[10px] text-indigo-300 hover:bg-indigo-500/30 hover:text-indigo-200"
                         >
                           <Pencil className="size-3.5" />
@@ -350,14 +267,13 @@ export default function Jobs() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          onClick={() => handleDelete(job.id)}
                           className="size-7 rounded-md bg-[#242424] text-zinc-400 hover:bg-red-500/20 hover:text-red-400"
                         >
-                          <Trash2 className="size-4" />
+                          <DeleteJobDialog job={job} />
                         </Button>
 
                         <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
+                          <DropdownMenuTrigger>
                             <Button
                               variant="ghost"
                               size="icon"
@@ -371,18 +287,15 @@ export default function Jobs() {
                             align="end"
                             className="border-[#333] bg-[#1c1c1c] text-white"
                           >
-                            <DropdownMenuItem
-                              onClick={() => handleUpdate(job)}
-                            >
+                            <DropdownMenuItem >
                               <Pencil className="mr-2 size-4" />
                               Edit Job
                             </DropdownMenuItem>
 
                             <DropdownMenuItem
-                              onClick={() => handleDelete(job.id)}
                               className="text-red-400 focus:text-red-400"
                             >
-                              <Trash2 className="mr-2 size-4" />
+                              <DeleteJobDialog job={job} />
                               Delete Job
                             </DropdownMenuItem>
                           </DropdownMenuContent>
@@ -390,7 +303,7 @@ export default function Jobs() {
                       </div>
                     </TableCell>
                   </TableRow>
-                );
+                )
               })}
 
               {jobs.length === 0 && (
@@ -408,5 +321,5 @@ export default function Jobs() {
         </div>
       </div>
     </div>
-  );
+  )
 }
