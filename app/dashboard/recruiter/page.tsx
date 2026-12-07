@@ -1,12 +1,9 @@
-import React from 'react'
-
-const RecruiterDashboardPage = () => {
+const RecruiterPage = () => {
   return (
     <div>
-      <h2>Recruiter dashboard</h2>
-      
+      <h2>Recruiter Page</h2>
     </div>
   )
 }
 
-export default RecruiterDashboardPage
+export default RecruiterPage

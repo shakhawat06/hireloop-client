@@ -67,7 +67,7 @@ const menuItemsByRole = {
     {
       id: "managejobs",
       name: "Manage Jobs",
-      url: "/dashboard/jobs",
+      url: "/dashboard/recruiter/jobs",
       icon: LucideBriefcase,
     },
     {
